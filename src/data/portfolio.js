@@ -1,0 +1,281 @@
+export const profile = {
+  name: 'Sai Teja Vadagam',
+  shortName: 'STV',
+  title: 'Java Full Stack Developer',
+  roles: [
+    'Java Full Stack Developer',
+    'Spring Boot & Microservices Engineer',
+    'Cloud-Native Systems Builder',
+    'Top 1% LeetCode Problem Solver',
+  ],
+  location: 'Hyderabad, Telangana, India',
+  email: 'saitejavadagam@gmail.com',
+  phone: '+91-9618796317',
+  linkedin: 'https://linkedin.com/in/sai-teja-vadagam',
+  linkedinDisplay: 'linkedin.com/in/sai-teja-vadagam',
+  github: 'https://github.com/saitejavadagam',
+  githubDisplay: 'github.com/saitejavadagam',
+  availability: 'Open to Java Full Stack & SDE Roles',
+  summary:
+    'Computer Science graduate (CGPA 8.94) and Software Development Engineer proficient in Java, Python, Spring Boot, and cloud-native microservices. Top 1% LeetCode problem-solver (1,600+ solved) with hands-on experience architecting scalable web applications, optimizing relational databases, and deploying containerized distributed systems.',
+  education: {
+    institution: 'Anurag University',
+    degree: 'Bachelor of Technology in Computer Science and Engineering',
+    cgpa: '8.94',
+    period: 'Oct 2021 – May 2025',
+    location: 'Hyderabad, Telangana',
+  },
+}
+
+export const metrics = [
+  {
+    value: 1600,
+    suffix: '+',
+    decimals: 0,
+    label: 'LeetCode Solved',
+    detail: 'Top 1% globally',
+    accent: 'text-sky-400',
+  },
+  {
+    value: 4300,
+    suffix: '+',
+    decimals: 0,
+    label: 'Total DSA Problems',
+    detail: 'LeetCode, CodeChef, GFG',
+    accent: 'text-emerald-400',
+  },
+  {
+    value: 8.94,
+    suffix: '',
+    decimals: 2,
+    label: 'B.Tech CGPA',
+    detail: 'Anurag University',
+    accent: 'text-amber-400',
+  },
+  {
+    value: 50,
+    suffix: '+ RPS',
+    decimals: 0,
+    label: 'Load Tested Throughput',
+    detail: 'JMeter & Kubernetes',
+    accent: 'text-cyan-300',
+  },
+]
+
+export const marqueeTech = [
+  'Java',
+  'Spring Boot',
+  'Microservices',
+  'ReactJS',
+  'MySQL',
+  'PostgreSQL',
+  'MongoDB',
+  'Redis',
+  'GraphQL',
+  'Docker',
+  'Kubernetes',
+  'AWS Services',
+  'CI/CD Pipelines',
+  'REST APIs',
+  'Kotlin',
+  'Python',
+  'TensorFlow',
+]
+
+export const skillCategories = [
+  {
+    id: 'backend',
+    name: 'Backend & Distributed Systems',
+    shortName: 'Backend',
+    accent: 'emerald',
+    description: 'Resilient RESTful APIs, microservices choreography, caching, and low-latency services.',
+    skills: [
+      'Spring Boot',
+      'REST APIs',
+      'Microservices Architecture',
+      'Node.js',
+      'Flask',
+      'Redis',
+      'GraphQL',
+    ],
+  },
+  {
+    id: 'languages',
+    name: 'Languages',
+    shortName: 'Languages',
+    accent: 'amber',
+    description: 'Strong algorithmic fluency and systems-oriented multi-language engineering.',
+    skills: ['Java', 'Python', 'C++', 'JavaScript', 'SQL', 'Kotlin'],
+  },
+  {
+    id: 'databases',
+    name: 'Databases & Storage',
+    shortName: 'Databases',
+    accent: 'sky',
+    description: 'Relational schema design, B-Tree indexing, and query execution plan tuning.',
+    skills: [
+      'MySQL',
+      'PostgreSQL',
+      'MongoDB',
+      'Database Indexing',
+      'Query Optimization',
+    ],
+  },
+  {
+    id: 'devops',
+    name: 'DevOps & Cloud',
+    shortName: 'Cloud & DevOps',
+    accent: 'cyan',
+    description: 'Containerized deployments, cluster orchestration, automation pipelines, and API testing.',
+    skills: ['Docker', 'Kubernetes', 'Git', 'CI/CD Pipelines', 'AWS Services', 'Postman'],
+  },
+  {
+    id: 'ai',
+    name: 'AI & Machine Learning',
+    shortName: 'AI & ML',
+    accent: 'violet',
+    description: 'Applied computer vision pipelines and multimodal LLM orchestration.',
+    skills: ['TensorFlow', 'OpenCV', 'Multi-modal LLMs', 'Prompt Engineering'],
+  },
+]
+
+export const projects = [
+  {
+    id: 'ecommerce-platform',
+    title: 'E-Commerce Platform',
+    subtitle: 'Full-Stack Microservices Architecture',
+    roleTag: 'Flagship · Java Full Stack',
+    date: 'Jan 2026',
+    featured: true,
+    accent: 'emerald',
+    spotlight: 'rgba(16, 185, 129, 0.16)',
+    tech: ['Java', 'Spring Boot', 'ReactJS', 'MySQL', 'Docker', 'Kubernetes', 'JMeter'],
+    summary:
+      'High-availability full-stack e-commerce system engineered with Spring Boot microservices, ReactJS storefront, MySQL query optimization, and Kubernetes container orchestration.',
+    highlights: [
+      'Architected a scalable full-stack web application designed for high availability using microservices architecture, supporting concurrent product catalog browsing, cart operations, and secure transactional checkout.',
+      'Designed fault-tolerant REST APIs in Spring Boot and optimized database queries/indexing in MySQL to reduce latency during peak traffic loads.',
+      'Containerized services with Docker and orchestrated deployments with Kubernetes; performed performance profiling using JMeter stress tests to evaluate throughput bottlenecks up to 50+ RPS.',
+    ],
+    stats: [
+      { label: 'Throughput', value: '50+ RPS' },
+      { label: 'Architecture', value: 'Microservices' },
+      { label: 'Orchestration', value: 'Kubernetes' },
+    ],
+    architecture: [
+      { step: '01', name: 'ReactJS Client', detail: 'Catalog, Cart & Checkout UI' },
+      { step: '02', name: 'Spring Boot APIs', detail: 'Fault-Tolerant Microservices' },
+      { step: '03', name: 'MySQL + Indexing', detail: 'Optimized Queries & ACID Tx' },
+      { step: '04', name: 'Docker & K8s', detail: 'Orchestrated & JMeter Tested' },
+    ],
+    repoUrl: 'https://github.com/saitejavadagam',
+  },
+  {
+    id: 'family-connect',
+    title: 'Family Connect',
+    subtitle: 'Real-Time Android Tracking Application',
+    roleTag: 'Distributed Sync · Mobile',
+    date: 'Aug 2026',
+    featured: false,
+    accent: 'sky',
+    spotlight: 'rgba(56, 189, 248, 0.16)',
+    tech: ['Kotlin', 'Firebase', 'OpenStreetMap', 'Android Studio'],
+    summary:
+      'Real-time distributed location tracking platform enabling multi-user family groups to synchronize geographical coordinates continuously with minimal latency and strict energy efficiency.',
+    highlights: [
+      'Engineered a real-time distributed tracking application allowing multi-user family groups to sync geographical locations continuously with minimal latency.',
+      'Leveraged Firebase Realtime Database and event-driven data synchronization pipelines for reliable backend storage, retrieval, and concurrent state management.',
+      'Implemented asynchronous background tasks in Kotlin with strict memory and energy optimization routines to deliver smooth client performance.',
+    ],
+    stats: [
+      { label: 'Sync Model', value: 'Event-Driven' },
+      { label: 'Mapping', value: 'OpenStreetMap' },
+      { label: 'Runtime', value: 'Async Kotlin' },
+    ],
+    architecture: [
+      { step: '01', name: 'Android Client', detail: 'Kotlin Background Tasks' },
+      { step: '02', name: 'Event Pipeline', detail: 'Low-Latency Geo Updates' },
+      { step: '03', name: 'Firebase RTDB', detail: 'Concurrent State Sync' },
+      { step: '04', name: 'OpenStreetMap', detail: 'Live Multi-User Rendering' },
+    ],
+    repoUrl: 'https://github.com/saitejavadagam',
+  },
+  {
+    id: 'multimodal-scene-narrator',
+    title: 'Multimodal Scene Narrator',
+    subtitle: 'Real-Time Vision & LLM Assistive Pipeline',
+    roleTag: 'AI / Computer Vision',
+    date: 'Feb 2025',
+    featured: false,
+    accent: 'amber',
+    spotlight: 'rgba(245, 158, 11, 0.14)',
+    tech: ['Python', 'TensorFlow', 'OpenCV', 'DeepSeek-r1', 'LLaVA'],
+    summary:
+      'Automated visual recognition and LLM orchestration pipeline processing continuous camera frames to deliver low-latency spoken scene narration for assistive accessibility.',
+    highlights: [
+      'Designed an automated visual recognition pipeline processing low-latency continuous frame inputs for real-time environment analysis and classification.',
+      'Integrated LLM orchestration frameworks to interpret object streams and generate low-latency output messages for assistive audio feedback.',
+      'Optimized underlying computational pipelines using Python and TensorFlow, achieving an 87% accuracy rate on computer vision tasks.',
+    ],
+    stats: [
+      { label: 'CV Accuracy', value: '87%' },
+      { label: 'Models', value: 'DeepSeek-r1 / LLaVA' },
+      { label: 'Mode', value: 'Low-Latency' },
+    ],
+    architecture: [
+      { step: '01', name: 'OpenCV Stream', detail: 'Continuous Frame Capture' },
+      { step: '02', name: 'TensorFlow Model', detail: '87% Vision Classification' },
+      { step: '03', name: 'LLM Orchestrator', detail: 'DeepSeek-r1 & LLaVA' },
+      { step: '04', name: 'Audio Feedback', detail: 'Low-Latency Narration' },
+    ],
+    repoUrl: 'https://github.com/saitejavadagam',
+  },
+]
+
+export const achievements = [
+  {
+    id: 'dsa',
+    category: 'Competitive Programming',
+    badge: 'Top 1% Global',
+    title: 'LeetCode Top 1% & 4,300+ DSA Problems',
+    description:
+      'Ranked in the Top 1% on LeetCode with 1,600+ problems solved and 4,300+ total DSA problems across LeetCode, CodeChef, and GeeksforGeeks. Holds a 2-Star CodeChef rating.',
+    tags: ['LeetCode 1,600+', '4,300+ Total DSA', 'CodeChef 2-Star', 'GeeksforGeeks'],
+    accent: 'amber',
+    featured: true,
+  },
+  {
+    id: 'internships',
+    category: 'Virtual Internships',
+    badge: 'Industry Programs',
+    title: 'Google, PwC & IBM Virtual Internships',
+    description:
+      'Completed Google Virtual Internship programs across Generative AI, Machine Learning Engineering, and Android Development, alongside virtual programs with PwC (Cyber Risk) and IBM.',
+    tags: ['Google GenAI', 'Google ML Eng.', 'Google Android', 'PwC Cyber Risk', 'IBM'],
+    accent: 'sky',
+    featured: false,
+  },
+  {
+    id: 'cisco',
+    category: 'Certifications',
+    badge: 'Verified Credentials',
+    title: 'Cisco Cybersecurity & Networking Essentials',
+    description:
+      'Earned Cisco certifications in Cybersecurity and Networking Essentials, applying network security and distributed systems fundamentals to cloud deployments.',
+    tags: ['Cisco Cybersecurity', 'Networking Essentials', 'Cloud Security'],
+    accent: 'emerald',
+    featured: false,
+  },
+]
+
+export const heroCodeLines = [
+  { tokens: [{ t: '@RestController', c: 'text-amber-300' }] },
+  { tokens: [{ t: '@RequestMapping', c: 'text-amber-300' }, { t: '("', c: 'text-slate-400' }, { t: '/api/v1/developer', c: 'text-emerald-300' }, { t: '")', c: 'text-slate-400' }] },
+  { tokens: [{ t: 'public class ', c: 'text-sky-400' }, { t: 'SaiTejaVadagam', c: 'text-white font-semibold' }, { t: ' {', c: 'text-slate-400' }] },
+  { tokens: [{ t: '  ', c: '' }, { t: 'String ', c: 'text-sky-300' }, { t: 'role', c: 'text-slate-200' }, { t: ' = ', c: 'text-slate-400' }, { t: '"Java Full Stack"', c: 'text-emerald-300' }, { t: ';', c: 'text-slate-400' }] },
+  { tokens: [{ t: '  ', c: '' }, { t: 'String[] ', c: 'text-sky-300' }, { t: 'stack', c: 'text-slate-200' }, { t: ' = {', c: 'text-slate-400' }, { t: '"Spring Boot", "React", "K8s"', c: 'text-emerald-300' }, { t: '};', c: 'text-slate-400' }] },
+  { tokens: [{ t: '  ', c: '' }, { t: 'int ', c: 'text-sky-300' }, { t: 'leetcodeSolved', c: 'text-slate-200' }, { t: ' = ', c: 'text-slate-400' }, { t: '1600', c: 'text-amber-300' }, { t: '; ', c: 'text-slate-400' }, { t: '// Top 1%', c: 'text-slate-500 italic' }] },
+  { tokens: [{ t: '  ', c: '' }, { t: 'double ', c: 'text-sky-300' }, { t: 'cgpa', c: 'text-slate-200' }, { t: ' = ', c: 'text-slate-400' }, { t: '8.94', c: 'text-amber-300' }, { t: ';', c: 'text-slate-400' }] },
+  { tokens: [{ t: '  ', c: '' }, { t: 'boolean ', c: 'text-sky-300' }, { t: 'readyToShip', c: 'text-slate-200' }, { t: '() { ', c: 'text-slate-400' }, { t: 'return ', c: 'text-sky-400' }, { t: 'true', c: 'text-emerald-400' }, { t: '; }', c: 'text-slate-400' }] },
+  { tokens: [{ t: '}', c: 'text-slate-400' }] },
+]
