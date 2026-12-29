@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CheckCircle2 } from 'lucide-react'
-import CustomCursor from './components/CustomCursor'
 import ParticleBackground from './components/ParticleBackground'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -43,39 +42,36 @@ export default function App() {
     }
 
     const ctx = gsap.context(() => {
-      // Hero entrance timeline
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
       tl.fromTo(
         '.hero-stagger',
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.78, stagger: 0.1 }
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.08 }
       ).fromTo(
         '.hero-scene',
-        { scale: 0.88, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.05, ease: 'power2.out' },
-        '-=0.65'
+        { opacity: 0 },
+        { opacity: 1, duration: 0.7 },
+        '-=0.35'
       )
 
-      // Section scroll-reveal animations
       gsap.utils.toArray('.reveal-up').forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 34, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.75,
-            ease: 'power3.out',
+            duration: 0.5,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: el,
-              start: 'top 86%',
+              start: 'top 88%',
               once: true,
             },
           }
         )
       })
 
-      // Animated GSAP metric counters
       gsap.utils.toArray('.stat-counter').forEach((el) => {
         const target = parseFloat(el.dataset.target || '0')
         const decimals = parseInt(el.dataset.decimals || '0', 10)
@@ -84,11 +80,11 @@ export default function App() {
 
         gsap.to(obj, {
           val: target,
-          duration: 1.6,
+          duration: 1.1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 88%',
+            start: 'top 90%',
             once: true,
           },
           onUpdate: () => {
@@ -109,18 +105,13 @@ export default function App() {
   }, [])
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#050810] text-slate-100">
-      {/* Subtle architectural background grid & gradient mesh */}
+    <div ref={rootRef} className="relative min-h-screen bg-[#090b10] text-slate-100">
+      {/* Subtle architectural background grid */}
       <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-60 z-0" aria-hidden="true" />
-      <div className="pointer-events-none fixed inset-0 hero-mesh z-0" aria-hidden="true" />
 
-      {/* Interactive particle.js / tsParticles layer */}
+      {/* Subtle single-accent particle network */}
       <ParticleBackground />
 
-      {/* Custom sleek magnetic cursor (desktop pointer only) */}
-      <CustomCursor />
-
-      {/* Main Content */}
       <div className="relative z-10">
         <Navbar onOpenResume={() => setResumeOpen(true)} />
 
@@ -136,7 +127,6 @@ export default function App() {
         <Footer />
       </div>
 
-      {/* Interactive Modals */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
@@ -146,15 +136,15 @@ export default function App() {
       {/* Toast Notification */}
       <div
         aria-live="polite"
-        className={`fixed bottom-6 right-6 z-[120] transition-all duration-300 ${
+        className={`fixed bottom-6 right-6 z-[120] transition-all duration-200 ${
           toast
             ? 'translate-y-0 opacity-100 pointer-events-auto'
-            : 'translate-y-4 opacity-0 pointer-events-none'
+            : 'translate-y-3 opacity-0 pointer-events-none'
         }`}
       >
         {toast && (
-          <div className="flex items-center gap-2.5 rounded-2xl glass-panel-strong border-emerald-400/35 px-4 py-3 text-sm text-white shadow-2xl">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <div className="flex items-center gap-2.5 rounded-xl glass-panel-strong border-sky-400/30 px-4 py-3 text-sm text-white">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-400" />
             <span>{toast}</span>
           </div>
         )}

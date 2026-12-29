@@ -38,20 +38,20 @@ export default function ParticleBackground() {
         },
         modes: {
           grab: {
-            distance: 170,
+            distance: 150,
             links: {
-              opacity: 0.48,
+              opacity: 0.28,
               color: '#38bdf8',
             },
           },
           push: {
-            quantity: 2,
+            quantity: 1,
           },
         },
       },
       particles: {
         number: {
-          value: 58,
+          value: 42,
           density: {
             enable: true,
             width: 1200,
@@ -59,18 +59,18 @@ export default function ParticleBackground() {
           },
         },
         color: {
-          value: ['#38bdf8', '#10b981', '#94a3b8'],
+          value: ['#38bdf8', '#64748b'],
         },
         links: {
           enable: true,
-          distance: 145,
-          color: '#38bdf8',
+          distance: 140,
+          color: '#64748b',
           opacity: 0.14,
           width: 1,
         },
         move: {
           enable: true,
-          speed: 0.65,
+          speed: 0.45,
           direction: 'none',
           random: true,
           straight: false,
@@ -79,18 +79,13 @@ export default function ParticleBackground() {
           },
         },
         opacity: {
-          value: { min: 0.18, max: 0.55 },
-          animation: {
-            enable: true,
-            speed: 0.7,
-            sync: false,
-          },
+          value: { min: 0.15, max: 0.4 },
         },
         shape: {
           type: 'circle',
         },
         size: {
-          value: { min: 1.2, max: 2.8 },
+          value: { min: 1.2, max: 2.2 },
         },
       },
     }),
@@ -101,7 +96,7 @@ export default function ParticleBackground() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      className="pointer-events-none fixed inset-0 z-0 opacity-75"
       aria-hidden="true"
     >
       <Particles id="portfolio-particles" className="h-full w-full" options={options} />

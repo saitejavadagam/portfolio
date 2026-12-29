@@ -1,28 +1,41 @@
-import { ArrowUp } from 'lucide-react'
-import MagneticButton from './MagneticButton'
+import { Github, Linkedin, Mail } from 'lucide-react'
 import { profile } from '../data/portfolio'
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-center sm:text-left">
-          <div className="font-display text-sm font-semibold text-white">
-            {profile.name}
-          </div>
-          <div className="font-mono text-xs text-slate-500 mt-0.5">
-            Built with React, Vite, Tailwind, GSAP, Three.js &amp; tsParticles
-          </div>
-        </div>
+    <footer className="relative border-t border-slate-800/80 bg-[#090b10]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-sm text-slate-400">
+          © 2026 {profile.name}
+        </p>
 
-        <MagneticButton
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to top"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2 font-mono text-xs text-slate-300 hover:border-sky-400/50 hover:text-sky-200 transition-colors"
-        >
-          <span>Back to top</span>
-          <ArrowUp className="h-3.5 w-3.5" />
-        </MagneticButton>
+        <div className="flex items-center gap-3">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-400 hover:border-sky-400/60 hover:text-sky-400 transition-colors"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-400 hover:border-sky-400/60 hover:text-sky-400 transition-colors"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-400 hover:border-sky-400/60 hover:text-sky-400 transition-colors"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </footer>
   )

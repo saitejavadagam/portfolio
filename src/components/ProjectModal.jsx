@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowRight, Calendar, CheckCircle2, Github, X } from 'lucide-react'
+import { Calendar, CheckCircle2, ExternalLink, Github, Image as ImageIcon, X } from 'lucide-react'
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -20,28 +20,28 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
     >
       <div
-        className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl glass-panel-strong p-6 sm:p-9 shadow-[0_32px_100px_rgba(0,0,0,0.75)]"
+        className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl glass-panel-strong p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close project details"
-          className="absolute top-5 right-5 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-300 hover:border-sky-400/60 hover:text-white transition-colors"
+          className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-400/60 hover:text-white transition-colors"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
 
         {/* Header */}
         <div className="pr-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-sky-400/35 bg-sky-500/12 px-3 py-1 font-mono text-[11px] font-medium text-sky-300">
+            <span className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-0.5 font-mono text-[11px] text-sky-400">
               {project.roleTag}
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
@@ -52,62 +52,62 @@ export default function ProjectModal({ project, onClose }) {
 
           <h3
             id="project-modal-title"
-            className="mt-4 font-display text-3xl sm:text-4xl font-bold text-white"
+            className="mt-4 font-display text-2xl sm:text-3xl font-bold text-white"
           >
             {project.title}
           </h3>
-          <p className="mt-1 font-mono text-sm text-emerald-300">{project.subtitle}</p>
+          <p className="mt-1 font-mono text-xs text-slate-400">{project.subtitle}</p>
         </div>
 
-        {/* Metrics strip */}
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        {/* Screenshot preview */}
+        <div className="mt-6 aspect-video w-full rounded-xl border border-slate-800 bg-slate-900/80 overflow-hidden flex items-center justify-center">
+          {project.screenshot ? (
+            <img
+              src={project.screenshot}
+              alt={`${project.title} preview`}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-2 text-slate-500 p-4 text-center">
+              <ImageIcon className="h-8 w-8 stroke-[1.5]" />
+              <span className="font-mono text-xs text-slate-400">
+                Add screenshot at {project.screenshotHint}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Key metrics */}
+        <div className="mt-5 grid grid-cols-3 gap-3">
           {project.stats.map((s) => (
             <div
               key={s.label}
-              className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5 text-center"
+              className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-center"
             >
-              <div className="font-display text-base sm:text-lg font-bold text-white">
+              <div className="font-display text-sm sm:text-base font-semibold text-white">
                 {s.value}
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">
+              <div className="font-mono text-[10px] text-slate-500 mt-0.5">
                 {s.label}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Architecture Flow Diagram */}
-        <div className="mt-7 rounded-2xl border border-slate-800/80 bg-slate-950/60 p-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-4">
-            Architecture Pipeline
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch">
-            {project.architecture.map((node, i) => (
-              <div key={node.step} className="relative flex flex-col justify-center rounded-xl border border-slate-700/70 bg-slate-900/90 p-3.5">
-                <span className="font-mono text-[10px] font-semibold text-sky-400">
-                  STEP {node.step}
-                </span>
-                <div className="mt-1 text-sm font-semibold text-white">{node.name}</div>
-                <div className="mt-0.5 font-mono text-[11px] text-slate-400 leading-snug">
-                  {node.detail}
-                </div>
-                {i < project.architecture.length - 1 && (
-                  <ArrowRight className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 h-4 w-4 text-emerald-400 bg-slate-950 rounded-full" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Summary */}
+        <p className="mt-6 text-sm sm:text-base leading-relaxed text-slate-300">
+          {project.summary}
+        </p>
 
-        {/* Engineering Highlights */}
-        <div className="mt-7">
+        {/* Highlights */}
+        <div className="mt-6">
           <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-3">
-            Key Engineering Highlights
+            Implementation Notes
           </h4>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5">
             {project.highlights.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed text-slate-300">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400 mt-0.5" />
+              <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed text-slate-300">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-400 mt-1" />
                 <span>{item}</span>
               </li>
             ))}
@@ -115,15 +115,15 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Tech stack */}
-        <div className="mt-7">
+        <div className="mt-6">
           <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-3">
-            Technologies Used
+            Tech Stack
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-200"
+                className="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-200"
               >
                 {t}
               </span>
@@ -132,22 +132,33 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Actions */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-95 transition-opacity"
-          >
-            <Github className="h-4 w-4" />
-            <span>Explore on GitHub</span>
-          </a>
+        <div className="mt-8 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-300 transition-colors"
+            >
+              <Github className="h-4 w-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200 hover:border-sky-400/60 hover:text-white transition-colors"
+            >
+              <ExternalLink className="h-4 w-4 text-sky-400" />
+              <span>Live Demo</span>
+            </a>
+          </div>
 
           <button
             onClick={onClose}
-            className="rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 transition-colors"
+            className="rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
           >
-            Close Preview
+            Close
           </button>
         </div>
       </div>
