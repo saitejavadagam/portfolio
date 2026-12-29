@@ -4,6 +4,7 @@ import * as THREE from 'three'
 export default function ThreeHeroScene() {
   const containerRef = useRef(null)
   const [fallback, setFallback] = useState(false)
+  const [dragging, setDragging] = useState(false)
 
   useEffect(() => {
     const container = containerRef.current
@@ -37,13 +38,13 @@ export default function ThreeHeroScene() {
     const root = new THREE.Group()
     scene.add(root)
 
-    // Minimal monochrome + single sky-blue accent wireframe geometry
+    // Minimal single-accent wireframe globe
     const outerWireGeo = new THREE.IcosahedronGeometry(2.1, 1)
     const outerWireMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       wireframe: true,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.36,
     })
     const outerWire = new THREE.Mesh(outerWireGeo, outerWireMat)
     root.add(outerWire)
@@ -53,32 +54,100 @@ export default function ThreeHeroScene() {
       color: 0x94a3b8,
       wireframe: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.45,
     })
     const innerWire = new THREE.Mesh(innerWireGeo, innerWireMat)
     root.add(innerWire)
 
-    // Subtle vertex dots on the outer mesh
+    // Crisp vertex nodes on the outer mesh
     const dotsMat = new THREE.PointsMaterial({
-      color: 0x38bdf8,
-      size: 0.075,
+      color: 0x7dd3fc,
+      size: 0.085,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.85,
     })
     const dots = new THREE.Points(outerWireGeo, dotsMat)
     root.add(dots)
 
-    // Single subtle tilted ring
-    const ringGeo = new THREE.TorusGeometry(2.45, 0.008, 12, 96)
+    // Subtle tilted equatorial ring
+    const ringGeo = new THREE.TorusGeometry(2.45, 0.01, 12, 96)
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x64748b,
+      color: 0x94a3b8,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.4,
     })
     const ring = new THREE.Mesh(ringGeo, ringMat)
     ring.rotation.x = Math.PI * 0.42
     ring.rotation.y = Math.PI * 0.16
     root.add(ring)
+
+    // Interactive rotation state (drag with inertia + subtle mouse parallax)
+    let isDragging = false
+    let lastX = 0
+    let lastY = 0
+    let velX = 0
+    let velY = 0
+    let dragRotX = 0
+    let dragRotY = 0
+    let pointerNormX = 0
+    let pointerNormY = 0
+    let smoothHoverX = 0
+    let smoothHoverY = 0
+
+    const dom = renderer.domElement
+    dom.style.touchAction = 'none'
+
+    const onPointerDown = (e) => {
+      isDragging = true
+      setDragging(true)
+      lastX = e.clientX
+      lastY = e.clientY
+      velX = 0
+      velY = 0
+      if (dom.setPointerCapture) {
+        try {
+          dom.setPointerCapture(e.pointerId)
+        } catch {
+          // ignore if pointer capture unsupported
+        }
+      }
+    }
+
+    const onPointerMoveCanvas = (e) => {
+      if (!isDragging) return
+      const dx = e.clientX - lastX
+      const dy = e.clientY - lastY
+      lastX = e.clientX
+      lastY = e.clientY
+      velY = dx * 0.008
+      velX = dy * 0.008
+      dragRotY += velY
+      dragRotX += velX
+    }
+
+    const onPointerUp = (e) => {
+      if (!isDragging) return
+      isDragging = false
+      setDragging(false)
+      if (dom.releasePointerCapture) {
+        try {
+          dom.releasePointerCapture(e.pointerId)
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    const onWindowPointerMove = (e) => {
+      pointerNormX = (e.clientX / window.innerWidth) * 2 - 1
+      pointerNormY = (e.clientY / window.innerHeight) * 2 - 1
+    }
+
+    dom.addEventListener('pointerdown', onPointerDown)
+    dom.addEventListener('pointermove', onPointerMoveCanvas)
+    dom.addEventListener('pointerup', onPointerUp)
+    dom.addEventListener('pointercancel', onPointerUp)
+    window.addEventListener('pointermove', onWindowPointerMove, { passive: true })
 
     const handleResize = () => {
       if (!container) return
@@ -97,18 +166,27 @@ export default function ThreeHeroScene() {
 
     const animate = () => {
       rafId = requestAnimationFrame(animate)
-      const elapsed = clock.getElapsedTime()
+      const delta = Math.min(clock.getDelta(), 0.05)
       const factor = prefersReducedMotion ? 0 : 1
 
-      outerWire.rotation.y = elapsed * 0.08 * factor
-      outerWire.rotation.x = elapsed * 0.04 * factor
-      dots.rotation.y = outerWire.rotation.y
-      dots.rotation.x = outerWire.rotation.x
+      // Apply drag inertia and gentle idle spin when not dragging
+      if (!isDragging) {
+        dragRotY += velY + 0.16 * delta * factor
+        dragRotX += velX
+        velX *= 0.94
+        velY *= 0.94
+      }
 
-      innerWire.rotation.y = -elapsed * 0.12 * factor
-      innerWire.rotation.z = elapsed * 0.05 * factor
+      // Smooth subtle mouse-follow tilt across the viewport
+      smoothHoverX += (pointerNormY * 0.25 - smoothHoverX) * 0.05
+      smoothHoverY += (pointerNormX * 0.35 - smoothHoverY) * 0.05
 
-      ring.rotation.z = elapsed * 0.04 * factor
+      root.rotation.y = dragRotY + smoothHoverY
+      root.rotation.x = dragRotX + smoothHoverX
+
+      innerWire.rotation.y -= 0.22 * delta * factor
+      innerWire.rotation.z += 0.08 * delta * factor
+      ring.rotation.z += 0.06 * delta * factor
 
       renderer.render(scene, camera)
     }
@@ -117,6 +195,11 @@ export default function ThreeHeroScene() {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId)
+      dom.removeEventListener('pointerdown', onPointerDown)
+      dom.removeEventListener('pointermove', onPointerMoveCanvas)
+      dom.removeEventListener('pointerup', onPointerUp)
+      dom.removeEventListener('pointercancel', onPointerUp)
+      window.removeEventListener('pointermove', onWindowPointerMove)
       resizeObserver.disconnect()
       outerWireGeo.dispose()
       outerWireMat.dispose()
@@ -140,8 +223,10 @@ export default function ThreeHeroScene() {
   return (
     <div
       ref={containerRef}
-      className="h-full w-full min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] select-none"
-      aria-hidden="true"
+      className={`h-full w-full min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] select-none ${
+        dragging ? 'cursor-grabbing' : 'cursor-grab'
+      }`}
+      aria-label="Interactive 3D wireframe globe — drag to rotate"
     />
   )
 }

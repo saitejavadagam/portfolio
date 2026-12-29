@@ -5,14 +5,14 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #090b10;
-  --color-surface: #0f131b;
-  --color-surface-elevated: #141923;
+  --color-obsidian: #0b0f17;
+  --color-surface: #111722;
+  --color-surface-elevated: #161d2b;
 }
 
 @layer base {
   html {
-    background-color: #090b10;
+    background-color: #0b0f17;
     color: #f1f5f9;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -21,7 +21,7 @@
 
   body {
     overflow-x: hidden;
-    background-color: #090b10;
+    background-color: #0b0f17;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -52,9 +52,17 @@
   background-size: 64px 64px;
 }
 
+/* Ensure tsParticles canvas always fills its fixed container */
+#portfolio-particles,
+#portfolio-particles canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 /* Clean flat surface panels */
 .glass-panel {
-  background: rgba(15, 19, 27, 0.85);
+  background: rgba(17, 23, 34, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(148, 163, 184, 0.12);

@@ -170,8 +170,8 @@ export default function Hero({ onOpenResume }) {
         </div>
 
         <div className="relative border-y border-slate-800/80 bg-slate-950/50 py-3.5 overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#090b10] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#090b10] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0b0f17] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0b0f17] to-transparent z-10" />
 
           <div className="animate-marquee flex items-center gap-8">
             {[...marqueeTech, ...marqueeTech].map((item, idx) => (

@@ -2,14 +2,20 @@ import { useEffect, useMemo, useState } from 'react'
 import Particles, { initParticlesEngine } from '@tsparticles/react'
 import { loadSlim } from '@tsparticles/slim'
 
+// Cache engine initialization so React StrictMode double-mounts reuse the same promise
+let engineInitPromise = null
+
 export default function ParticleBackground() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
     let mounted = true
-    initParticlesEngine(async (engine) => {
-      await loadSlim(engine)
-    }).then(() => {
+    if (!engineInitPromise) {
+      engineInitPromise = initParticlesEngine(async (engine) => {
+        await loadSlim(engine)
+      })
+    }
+    engineInitPromise.then(() => {
       if (mounted) setReady(true)
     })
     return () => {
@@ -38,20 +44,20 @@ export default function ParticleBackground() {
         },
         modes: {
           grab: {
-            distance: 150,
+            distance: 185,
             links: {
-              opacity: 0.28,
-              color: '#38bdf8',
+              opacity: 0.65,
+              color: '#7dd3fc',
             },
           },
           push: {
-            quantity: 1,
+            quantity: 2,
           },
         },
       },
       particles: {
         number: {
-          value: 42,
+          value: 68,
           density: {
             enable: true,
             width: 1200,
@@ -59,18 +65,18 @@ export default function ParticleBackground() {
           },
         },
         color: {
-          value: ['#38bdf8', '#64748b'],
+          value: ['#7dd3fc', '#38bdf8', '#94a3b8'],
         },
         links: {
           enable: true,
-          distance: 140,
-          color: '#64748b',
-          opacity: 0.14,
+          distance: 155,
+          color: '#7dd3fc',
+          opacity: 0.28,
           width: 1,
         },
         move: {
           enable: true,
-          speed: 0.45,
+          speed: 0.6,
           direction: 'none',
           random: true,
           straight: false,
@@ -79,13 +85,18 @@ export default function ParticleBackground() {
           },
         },
         opacity: {
-          value: { min: 0.15, max: 0.4 },
+          value: { min: 0.35, max: 0.72 },
+          animation: {
+            enable: true,
+            speed: 0.6,
+            sync: false,
+          },
         },
         shape: {
           type: 'circle',
         },
         size: {
-          value: { min: 1.2, max: 2.2 },
+          value: { min: 1.5, max: 3 },
         },
       },
     }),
@@ -96,10 +107,14 @@ export default function ParticleBackground() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 opacity-75"
+      className="pointer-events-none fixed inset-0 z-[1]"
       aria-hidden="true"
     >
-      <Particles id="portfolio-particles" className="h-full w-full" options={options} />
+      <Particles
+        id="portfolio-particles"
+        className="absolute inset-0 h-full w-full"
+        options={options}
+      />
     </div>
   )
 }

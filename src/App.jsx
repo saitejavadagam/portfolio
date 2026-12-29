@@ -105,11 +105,11 @@ export default function App() {
   }, [])
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#090b10] text-slate-100">
+    <div ref={rootRef} className="relative min-h-screen bg-[#0b0f17] text-slate-100">
       {/* Subtle architectural background grid */}
-      <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-60 z-0" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-50 z-0" aria-hidden="true" />
 
-      {/* Subtle single-accent particle network */}
+      {/* Single-accent interactive particle network */}
       <ParticleBackground />
 
       <div className="relative z-10">
